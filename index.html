@@ -227,6 +227,16 @@ a.cc:hover{transform:none;border-bottom-color:var(--hi)}
 #kontak .note{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}
 footer{border:0;text-align:center;margin-top:0}
 @media (max-width:600px){.stage{padding-left:16px;padding-right:16px;padding-bottom:48px}#playground,#kontak{margin:0;padding:48px 16px}#proyek{padding:130px 16px 48px}.cards{gap:30px}}
+/* === Perbaikan tampilan ponsel === */
+@media (max-width:600px){
+#playground,#kontak{margin-top:0;margin-bottom:0}
+#playground{padding-top:56px;padding-bottom:56px}
+#kontak{padding-top:120px;padding-bottom:56px}
+#kontak::before{height:90px}
+.tabs{flex-wrap:nowrap;overflow-x:auto;gap:0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;white-space:nowrap;padding:10px 14px}
+}
 </style>
 </head>
 <body>
@@ -339,7 +349,7 @@ footer{border:0;text-align:center;margin-top:0}
 <div class="contact">
 <div>
 <h2>Kontak</h2>
-<p class="sub">Terbuka untuk magang, kolaborasi proyek, dan diskusi soal aplikasi web atau data. Pilih jalur yang paling nyaman, atau tulis pesan cepat di samping.</p>
+<p class="sub">Terbuka untuk magang, kolaborasi proyek, dan diskusi soal aplikasi web atau data. Pilih jalur yang paling nyaman, atau tulis pesan cepat.</p>
 <div class="ct" id="contact"></div>
 </div>
 <div class="msgbox">
