@@ -182,6 +182,51 @@ h2{font-size:1.5rem}
 }
 .hero.nopic{grid-template-columns:1fr}
 .pic[hidden]{display:none}
+/* === Tampilan mengalir: tanpa kotak, tanpa garis tepi tebal === */
+:root{--pg:#EDF5F2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pg:#07120F}}
+:root[data-theme="dark"]{--pg:#07120F}
+html,body{overflow-x:clip}
+.stage,#playground,#kontak,#proyek{width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);border-radius:0;padding-left:max(20px,calc(50vw - 540px));padding-right:max(20px,calc(50vw - 540px))}
+.stage{margin-top:0;padding-bottom:72px}
+.stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(transparent,#041411);pointer-events:none}
+.pic{border:0;box-shadow:none;border-radius:24px;animation:pfloat 6s ease-in-out infinite;-webkit-mask-image:radial-gradient(ellipse at center,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse at center,#000 58%,transparent 100%)}
+.skc{border:0;border-top:2px solid rgba(255,255,255,.25);border-radius:0;background:none;padding:16px 4px 4px;backdrop-filter:none}
+.skc:hover{background:none;transform:translateY(-2px)}
+.skc[aria-expanded=true]{background:none;color:#fff;border-top-color:var(--hi)}
+.skc[aria-expanded=true] .ic{background:var(--hi);color:#08201B}
+.skd{border:0;background:none;padding:6px 4px 0}
+.btn{border-radius:99px}
+#playground{margin-top:0;margin-bottom:0;padding-top:72px;padding-bottom:80px;background:radial-gradient(60% 50% at 85% 20%,rgba(61,214,192,.14),transparent 70%),radial-gradient(40% 40% at 0% 100%,rgba(255,159,28,.08),transparent 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M40 0H0V40' fill='none' stroke='%2314F0D0' stroke-opacity='.07'/%3E%3C/svg%3E"),linear-gradient(180deg,#041411,#06241E 50%,#041411)}
+#playground .panel{background:none;border:0;border-radius:0;padding:28px 0 0;backdrop-filter:none}
+.tabs{margin-bottom:0;border-bottom:1px solid rgba(255,255,255,.2)}
+#playground .tab,.tab{border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 16px;background:none}
+#playground .tab[aria-selected=true],.tab[aria-selected=true]{background:none;border-bottom-color:var(--hi)}
+#playground .tab:not([aria-selected=true]):hover{background:none;border-bottom-color:rgba(255,255,255,.35)}
+input,select,textarea{border:0;border-bottom:2px solid var(--line);border-radius:0;background:transparent;padding-left:2px}
+#playground input,#playground select,#kontak input{border:0;border-bottom:2px solid var(--line)}
+.stat{border:0;border-left:3px solid var(--line);border-radius:0;padding:2px 14px}
+.tw,#playground .tw{border:0;border-top:1px solid var(--line);border-radius:0}
+th{background:#06241E}
+.read{background:none;color:var(--ink);border-radius:0;padding:0;margin-bottom:22px}
+.read small{color:var(--mute)}
+.read strong{color:var(--hi);font-size:clamp(2.2rem,6vw,3.6rem)}
+#proyek{padding-top:150px;padding-bottom:72px;background:linear-gradient(180deg,#041411 0,var(--pg) 130px)}
+.cards{gap:44px 32px}
+.card{border:0;border-top:2px solid var(--ink);border-radius:0;background:none;padding:18px 0 0}
+.card:hover{transform:none}
+.cards .ch{border:0;padding-bottom:0}
+.cards .btn{width:auto;align-self:flex-start}
+#kontak{position:relative;margin-top:0;margin-bottom:0;padding-top:96px;padding-bottom:72px;background:radial-gradient(60% 60% at 15% 30%,rgba(61,214,192,.12),transparent 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M40 0H0V40' fill='none' stroke='%2314F0D0' stroke-opacity='.07'/%3E%3C/svg%3E"),linear-gradient(180deg,#041411,#06241E)}
+#kontak::before{content:"";position:absolute;left:0;right:0;top:0;height:120px;background:linear-gradient(var(--pg),transparent);pointer-events:none}
+.cc{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:12px 0}
+a.cc:hover{transform:none;border-bottom-color:var(--hi)}
+.ct{gap:0 32px}
+.msgbox{border:0;border-radius:0;background:none;padding:0}
+.mprev{border-radius:0}
+#kontak .note{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}
+footer{border:0;text-align:center;margin-top:0}
+@media (max-width:600px){.stage{padding-left:16px;padding-right:16px;padding-bottom:48px}#playground,#kontak{margin:0;padding:48px 16px}#proyek{padding:130px 16px 48px}.cards{gap:30px}}
 </style>
 </head>
 <body>
@@ -322,7 +367,7 @@ h2{font-size:1.5rem}
 
 <script>
 (function(){
-var CONTACT={email:"",github:"",instagram:"",linkedin:""};
+var CONTACT={email:"kokipartra@gmail.com",github:"https://github.com/kokipartra-boop",instagram:"https://instagram.com/patrajons",linkedin:""};
 var $=function(s){return document.querySelector(s)};
 var rp=function(n){return "Rp"+Math.round(n).toLocaleString("id-ID")};
 var nf=function(n){return (Math.round(n*10)/10).toLocaleString("id-ID")};
@@ -459,7 +504,7 @@ var CC=[
 ["LinkedIn",CONTACT.linkedin,"","<path d='M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4z'/>"]
 ];
 $("#contact").innerHTML=CC.map(function(c){var v=c[1];
-var inner="<span class='ci'>"+sv(c[3])+"</span><span style='min-width:0'><b>"+c[0]+"</b><span class='v'>"+(v?esc(v.replace(/^https?:\/\//,"")):"Belum diisi")+"</span></span>";
+var inner="<span class='ci'>"+sv(c[3])+"</span><span style='min-width:0'><b>"+c[0]+"</b><span class='v'>"+(v?esc(v.replace(/^https?:\/\//,"")):(c[0]==="LinkedIn"?"Coming soon":"Belum diisi"))+"</span></span>";
 return v?"<a class='cc' href='"+encodeURI(c[2]+v).replace(/'/g,"%27")+"'>"+inner+"</a>":"<div class='cc off'>"+inner+"</div>"}).join("");
 
 var MT=["Halo, saya {nama}. Saya tertarik membuka kesempatan magang bersama Jonas, siswa XII RPL SMKN 3 Jember. ","Halo, saya {nama}. Saya ingin mengajak Jonas berkolaborasi di sebuah proyek. ","Halo, saya {nama}. Saya ingin bertanya soal proyek di portofolio Jonas. "];
